@@ -1,0 +1,16 @@
+[Unit]
+Description=Bambu Lab PETG HF Stock Monitor
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=ubuntu
+WorkingDirectory=/home/ubuntu/bambu-stock-bot
+ExecStart=/home/ubuntu/bambu-stock-bot/venv/bin/python stock_checker.py
+Restart=always
+RestartSec=10
+EnvironmentFile=/home/ubuntu/bambu-stock-bot/.env
+
+[Install]
+WantedBy=multi-user.target
